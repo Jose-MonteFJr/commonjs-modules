@@ -1,15 +1,17 @@
-const product = require("./services/products"); // Importar as funções
+const { getProductFullName, getProductLabel } = require("./services/products"); // Destructuring
 const statusAPI = require("./services/config");
+const database = require("./services/database");
 
 const main = async () => {
   console.log("Carrinho de compras:");
-  product.getProductFullName(48, "Rubber's duck");
-  product.getProductFullName(26, "Keyboard");
 
-  product.getProductLabel("Mouse");
+  await getProductFullName(48, "Rubber's duck");
+  await getProductLabel("Mouse");
 
-  console.log(statusAPI.devArea.version);
-  console.log(statusAPI.client.device);
+  // product.getProductFullName(48, "Rubber's duck");
+  // product.getProductFullName(26, "Keyboard");
+
+  await database.connectToDataBase("PostGresSQL");
 };
 
 main();
